@@ -73,56 +73,62 @@ export function Index() {
   }
 
   return (
-    <main className="relative min-h-screen bg-background px-4 py-10 font-sans text-foreground">
+    <main className="relative min-h-screen bg-italia px-4 pb-8 pt-6 font-sans text-foreground sm:pt-10">
       {/* Static staff area (public/admin), not an app route — hence a plain link. */}
       <a href="/admin/index.html" aria-label="Mitarbeiterbereich" title="Mitarbeiterbereich"
-        className="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-border bg-card text-primary transition-colors hover:border-primary focus-visible:border-primary focus-visible:outline-hidden">
+        className="absolute right-3.5 top-3.5 grid size-9 place-items-center rounded-full border border-primary/50 text-primary transition-colors hover:bg-primary/10 focus-visible:border-primary focus-visible:outline-hidden">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 20.5c1.2-3.6 4.3-5.5 8-5.5s6.8 1.9 8 5.5" />
         </svg>
       </a>
-      <div className="mx-auto max-w-md">
+      <div className="mx-auto max-w-[26rem]">
         <header className="text-center">
-          <p className="text-sm font-semibold tracking-[0.4em] text-accent-deep">WILLKOMMEN IM</p>
-          <h1 className="mt-3 font-display text-6xl font-semibold italic leading-none text-primary">Bella Italia</h1>
-          <div className="relative mx-auto mt-6 h-px w-16 bg-accent">
-            <span className="absolute left-1/2 top-1/2 size-[7px] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-accent" />
-          </div>
-          <p className="mt-4 font-display text-xl italic text-muted-foreground">Italienische Küche. Mediterrane Lebensfreude.</p>
+          <h1 className="inline-flex flex-col items-center leading-none">
+            <span className="font-display text-[3.5rem] font-semibold italic tracking-tight sm:text-[4.25rem]">Bella</span>{" "}
+            <span className="mt-1 flex items-center gap-2.5 pl-[0.55em] text-[0.72rem] font-semibold uppercase tracking-[0.55em] text-primary before:h-px before:w-7 before:bg-primary after:h-px after:w-7 after:bg-primary">
+              Italia
+            </span>
+          </h1>
+          <p className="mt-2.5 font-display text-lg italic text-on-background-muted">Italienische Küche. Mediterrane Lebensfreude.</p>
         </header>
 
-        <section className="mt-10 rounded-3xl border border-border border-t-[3px] border-t-accent bg-card p-6 shadow-elegant sm:p-8">
-          <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold tracking-wide text-accent">
-            GRATIS-VORSPEISE
-          </span>
+        <section className="card-frame mt-10 rounded-[1.25rem] bg-card px-5 pb-6 pt-6 text-card-foreground shadow-elegant sm:px-7">
+          <div className="relative mx-auto -mt-[2.6rem] flex w-max max-w-full flex-col items-center rounded-full border border-primary bg-secondary px-6 py-2 text-center shadow-lg">
+            <span className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-primary">Dein Willkommensgeschenk</span>
+            <span className="font-display text-[1.6rem] font-semibold italic leading-tight text-primary-glow">Gratis-Vorspeise</span>
+          </div>
           {done ? (
-            <div className="mt-5" role="status" aria-live="polite">
-              <h2 className="font-display text-3xl font-semibold leading-snug text-primary">Grazie{name ? `, ${name}` : ""}!</h2>
-              <p className="mt-3 text-muted-foreground">
+            <div className="relative mt-4 text-center" role="status" aria-live="polite">
+              <h2 className="font-display text-3xl font-semibold leading-tight">Grazie{name ? `, ${name}` : ""}!</h2>
+              <p className="mt-2 text-muted-foreground">
                 Vielen Dank! Dein Gutschein wird jetzt erstellt und an deine E-Mail-Adresse geschickt.
               </p>
             </div>
           ) : (
-            <>
-              <h2 className="mt-5 font-display text-3xl font-semibold leading-snug text-primary">
-                Schön, dass du heute bei uns am Tisch sitzt – sichere dir jetzt deine Gratis-Vorspeise!
+            <div className="relative">
+              <h2 className="mt-4 text-center font-display text-[1.85rem] font-semibold leading-[1.15] sm:text-[2.1rem]">
+                Ein Stück Italien geht aufs Haus.
               </h2>
-              <form onSubmit={onSubmit} aria-busy={sending} className="mt-6 space-y-5">
+              <p className="mt-1.5 text-center text-sm text-muted-foreground">
+                Melde dich an und genieße deine Vorspeise bei deinem Besuch.
+              </p>
+              <span aria-hidden="true" className="relative mx-auto mt-3.5 block h-px w-12 bg-primary after:absolute after:left-1/2 after:top-1/2 after:size-1.5 after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-45 after:bg-primary" />
+              <form onSubmit={onSubmit} aria-busy={sending} className="mt-4 space-y-3.5">
                 <div>
-                  <label htmlFor="vorname" className="text-sm font-medium">Vorname</label>
+                  <label htmlFor="vorname" className="text-xs font-semibold uppercase tracking-wider">Vorname</label>
                   <input id="vorname" required value={name} onChange={(e) => setName(e.target.value)}
-                    className="mt-2 w-full rounded-2xl border border-input bg-card px-4 py-3.5 outline-hidden focus:border-primary" />
+                    className="mt-1.5 w-full rounded-xl border border-input bg-transparent px-3.5 py-3 outline-hidden focus:border-primary focus:ring-3 focus:ring-primary/25" />
                 </div>
                 <div>
-                  <label htmlFor="email" className="text-sm font-medium">E-Mail</label>
+                  <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider">E-Mail</label>
                   <input id="email" name="email" type="email" required
                     onChange={() => setEmailError("")}
-                    className="mt-2 w-full rounded-2xl border border-input bg-card px-4 py-3.5 outline-hidden focus:border-primary" />
-                  {emailError && <p role="alert" className="mt-2 text-sm text-destructive">{emailError}</p>}
+                    className="mt-1.5 w-full rounded-xl border border-input bg-transparent px-3.5 py-3 outline-hidden focus:border-primary focus:ring-3 focus:ring-primary/25" />
+                  {emailError && <p role="alert" className="mt-1.5 text-sm text-destructive">{emailError}</p>}
                 </div>
-                <label className="flex gap-3 text-sm text-muted-foreground">
-                  <input type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-primary" />
+                <label className="flex gap-2.5 text-xs leading-relaxed text-muted-foreground">
+                  <input type="checkbox" required className="mt-0.5 size-4.5 shrink-0 accent-secondary" />
                   <span>
                     Ich möchte meinen Gutschein per E-Mail erhalten und bin einverstanden, gelegentlich über
                     Aktionen des Restaurants informiert zu werden. Abmeldung jederzeit möglich.
@@ -130,15 +136,15 @@ export function Index() {
                 </label>
                 {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
                 <Button type="submit" disabled={sending}
-                  className="h-auto w-full rounded-2xl py-4 text-lg font-semibold transition-opacity hover:opacity-90">
+                  className="h-auto w-full rounded-xl border border-primary-deep bg-gold py-3.5 text-base font-bold tracking-wide text-primary-foreground shadow-gold transition-transform hover:-translate-y-px">
                   {sending ? "Wird gesendet..." : "Gutschein jetzt sichern"}
                 </Button>
               </form>
-            </>
+            </div>
           )}
         </section>
 
-        <p className="mt-6 text-center text-sm text-muted-foreground">
+        <p className="mt-4 text-center text-sm text-on-background-muted">
           ✉️ Dein Gutschein-Code wird dir direkt per E-Mail zugestellt.
         </p>
       </div>

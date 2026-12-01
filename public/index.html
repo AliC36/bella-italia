@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <a class="profile-link" href="admin/index.html" aria-label="Mitarbeiterbereich" title="Mitarbeiterbereich">
@@ -16,17 +16,17 @@
   </a>
   <main class="wrap">
     <header class="head">
-      <p class="eyebrow">WILLKOMMEN IM</p>
-      <h1 class="logo-name">Bella Italia</h1>
-      <div class="line"></div>
+      <h1 class="wordmark"><span class="wm-bella">Bella</span> <span class="wm-italia">Italia</span></h1>
       <p class="tagline">Italienische Küche. Mediterrane Lebensfreude.</p>
     </header>
 
     <section class="card">
-      <span class="badge">GRATIS-VORSPEISE</span>
+      <div class="offer"><span class="offer-kicker">Dein Willkommensgeschenk</span><span class="offer-title">Gratis-Vorspeise</span></div>
 
       <div id="form-view">
-        <h2>Schön, dass du heute bei uns am Tisch sitzt – sichere dir jetzt deine Gratis-Vorspeise!</h2>
+        <h2>Ein Stück Italien geht aufs Haus.</h2>
+        <p class="lead">Melde dich an und genieße deine Vorspeise bei deinem Besuch.</p>
+        <span class="ornament" aria-hidden="true"></span>
         <form id="voucher-form" novalidate>
           <label for="vorname">Vorname</label>
           <input id="vorname" name="vorname" type="text" required />

@@ -54,6 +54,10 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-deep: var(--accent-deep);
+  --color-primary-glow: var(--primary-glow);
+  --color-primary-deep: var(--primary-deep);
+  --color-on-background-muted: var(--on-background-muted);
+  --shadow-gold: var(--shadow-gold);
   --shadow-elegant: var(--shadow-elegant);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -78,28 +82,45 @@
 
 :root {
   --radius: 0.625rem;
-  /* Bella Italia: #EAE5DD background, #FFFAF2 cream, #173F35 green, #C9A96E gold */
-  --background: oklch(0.92 0.012 80);
-  --foreground: oklch(0.33 0.05 168);
+  /* Bella Italia: #173F35 forest green, #FFFAF2 cream, #C9A96E gold */
+  --background: oklch(0.33 0.05 168);
+  --background-deep: oklch(0.27 0.045 168);
+  --foreground: oklch(0.987 0.012 80);
+  --on-background-muted: oklch(0.987 0.012 80 / 0.72);
   --card: oklch(0.987 0.012 80);
   --card-foreground: oklch(0.33 0.05 168);
   --popover: oklch(0.987 0.012 80);
   --popover-foreground: oklch(0.33 0.05 168);
-  --primary: oklch(0.33 0.05 168);
-  --primary-foreground: oklch(0.987 0.012 80);
-  --secondary: oklch(0.95 0.012 80);
-  --secondary-foreground: oklch(0.33 0.05 168);
+  --primary: oklch(0.75 0.07 80);
+  --primary-glow: oklch(0.84 0.075 85);
+  --primary-deep: oklch(0.55 0.08 78);
+  --primary-foreground: oklch(0.33 0.05 168);
+  --secondary: oklch(0.33 0.05 168);
+  --secondary-foreground: oklch(0.987 0.012 80);
   --muted: oklch(0.95 0.012 80);
   --muted-foreground: oklch(0.5 0.02 165);
   --accent: oklch(0.75 0.07 80);
-  --accent-deep: oklch(0.58 0.08 78);
+  --accent-deep: oklch(0.55 0.08 78);
   --accent-foreground: oklch(0.33 0.05 168);
   --destructive: oklch(0.5 0.15 30);
   --destructive-foreground: oklch(0.987 0.012 80);
-  --border: oklch(0.87 0.02 80);
-  --input: oklch(0.87 0.02 80);
+  --border: oklch(0.89 0.025 80);
+  --input: oklch(0.89 0.025 80);
   --ring: oklch(0.75 0.07 80);
-  --shadow-elegant: 0 30px 60px -25px color-mix(in oklab, var(--primary) 40%, transparent);
+  --gradient-gold: linear-gradient(180deg, var(--primary-glow), var(--primary));
+  --shadow-elegant: 0 30px 60px -20px oklch(0 0 0 / 0.55);
+  --shadow-gold: 0 10px 20px -10px color-mix(in oklab, var(--primary-deep) 85%, transparent), inset 0 1px 0 oklch(1 0 0 / 0.4);
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C9A96E' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Cpath d='M32 22c3 4 3 6 0 10c-3-4-3-6 0-10ZM32 42c3-4 3-6 0-10c-3 4-3 6 0 10ZM22 32c4-3 6-3 10 0c-4 3-6 3-10 0ZM42 32c-4-3-6-3-10 0c4 3 6 3 10 0Z'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%23C9A96E' fill-opacity='.22'/%3E%3Ccircle cx='64' cy='0' r='1.5' fill='%23C9A96E' fill-opacity='.22'/%3E%3Ccircle cx='0' cy='64' r='1.5' fill='%23C9A96E' fill-opacity='.22'/%3E%3Ccircle cx='64' cy='64' r='1.5' fill='%23C9A96E' fill-opacity='.22'/%3E%3C/svg%3E");
+}
+
+@utility bg-italia {
+  background-color: var(--background);
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%), radial-gradient(ellipse at 50% 120%, var(--background-deep), transparent 60%), var(--pattern);
+}
+@utility bg-gold { background-image: var(--gradient-gold); }
+@utility card-frame {
+  position: relative;
+  &::before { content: ""; position: absolute; inset: 0.45rem; border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent); border-radius: 0.9rem; pointer-events: none; }
 }
 
 @layer base {
