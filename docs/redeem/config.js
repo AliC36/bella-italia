@@ -33,7 +33,7 @@
  * Beide Webhooks müssen Browser-Anfragen von der Website erlauben (CORS,
  * inklusive der OPTIONS-Anfrage), genau wie der bestehende Gutschein-Webhook.
  */
-window.AURELIA_REDEEM_CONFIG = {
-  STATUS_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/restaurant-voucher-status",
-  REDEEM_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/restaurant-voucher-redeem"
+window.BELLA_ITALIA_REDEEM_CONFIG = {
+  STATUS_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/bella-italia-voucher-status",
+  REDEEM_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/bella-italia-voucher-redeem"
 };

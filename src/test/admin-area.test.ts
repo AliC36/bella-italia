@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const authUrl = "https://example.test/webhook/auth";
 const campaignUrl = "https://example.test/webhook/campaign";
-const sessionKey = "aurelia-admin-session";
+const sessionKey = "bella-italia-admin-session";
 
 type Session = { get: () => { token: string; expiresAt: number } | null; go: (url: string) => void };
-type AdminWindow = Window & { AURELIA_ADMIN_CONFIG?: Record<string, unknown>; AureliaSession?: Session };
+type AdminWindow = Window & { BELLA_ITALIA_ADMIN_CONFIG?: Record<string, unknown>; BellaItaliaSession?: Session };
 const adminWindow = window as AdminWindow;
 
 function reply(status: number, body: unknown) {
@@ -27,9 +27,9 @@ describe.each(["public", "docs"])("%s admin area", (folder) => {
 
   function load(page: string, script: string, config: Record<string, unknown>) {
     document.body.innerHTML = read(page).split(/<body[^>]*>/)[1]?.split("</body>")[0] ?? "";
-    adminWindow.AURELIA_ADMIN_CONFIG = config;
+    adminWindow.BELLA_ITALIA_ADMIN_CONFIG = config;
     new Function(read("session.js"))();
-    const session = adminWindow.AureliaSession;
+    const session = adminWindow.BellaItaliaSession;
     if (!session) throw new Error("Session helper missing");
     const go = vi.fn();
     session.go = go;
@@ -45,9 +45,9 @@ describe.each(["public", "docs"])("%s admin area", (folder) => {
 
   it("configures the production admin webhooks", () => {
     new Function(read("config.js"))();
-    expect(adminWindow.AURELIA_ADMIN_CONFIG).toMatchObject({
-      AUTH_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/restaurant-admin-login",
-      CAMPAIGN_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/restaurant-admin-campaign",
+    expect(adminWindow.BELLA_ITALIA_ADMIN_CONFIG).toMatchObject({
+      AUTH_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/bella-italia-admin-login",
+      CAMPAIGN_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/bella-italia-admin-campaign",
     });
     expect(read("index.html")).toContain('type="password"');
     expect(readFileSync(`${folder}/index.html`, "utf8")).toContain('href="admin/index.html"');
@@ -123,9 +123,9 @@ describe.each(["public", "docs"])("%s admin area", (folder) => {
     it("expires at the backend's time, capped by the configured maximum", () => {
       vi.useFakeTimers();
       vi.setSystemTime(new Date("2026-01-01T12:00:00Z"));
-      adminWindow.AURELIA_ADMIN_CONFIG = { SESSION_MAX_MINUTES: 30 };
+      adminWindow.BELLA_ITALIA_ADMIN_CONFIG = { SESSION_MAX_MINUTES: 30 };
       new Function(read("session.js"))();
-      const session = adminWindow.AureliaSession as Session & { start: (d: unknown) => { expiresAt: number } };
+      const session = adminWindow.BellaItaliaSession as Session & { start: (d: unknown) => { expiresAt: number } };
       expect(session.start({ token: "t", expiresIn: 600 }).expiresAt).toBe(Date.now() + 600_000);
       expect(session.start({ token: "t", expiresIn: 86_400 }).expiresAt).toBe(Date.now() + 30 * 60_000);
       vi.setSystemTime(new Date("2026-01-01T12:30:01Z"));

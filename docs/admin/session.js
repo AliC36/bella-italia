@@ -1,9 +1,9 @@
 // Sitzung des Mitarbeiterbereichs: nur der von n8n ausgestellte Token und sein
 // Ablaufzeitpunkt, im sessionStorage (endet mit dem Schließen des Tabs).
 // Die PIN wird nie gespeichert.
-window.AureliaSession = (function () {
-  var KEY = "aurelia-admin-session";
-  var config = window.AURELIA_ADMIN_CONFIG || {};
+window.BellaItaliaSession = (function () {
+  var KEY = "bella-italia-admin-session";
+  var config = window.BELLA_ITALIA_ADMIN_CONFIG || {};
 
   function maxMs() {
     var minutes = Number(config.SESSION_MAX_MINUTES);

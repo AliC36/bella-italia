@@ -24,7 +24,7 @@ document.getElementById("voucher-form").addEventListener("submit", async functio
   var timeout = setTimeout(function () { controller.abort(); }, 30000);
 
   try {
-    var response = await fetch("https://calp.app.n8n.cloud/webhook/2e39e36f-f697-453d-9938-86cd945064cb", {
+    var response = await fetch("https://calp.app.n8n.cloud/webhook/bella-italia-registration", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ Vorname: name, Email: email }),

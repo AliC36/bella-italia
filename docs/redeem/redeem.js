@@ -1,5 +1,5 @@
 (function () {
-  var config = window.AURELIA_REDEEM_CONFIG || {};
+  var config = window.BELLA_ITALIA_REDEEM_CONFIG || {};
   // Der Token steht nur in der Adresse (?token=...) und wird nirgends gespeichert.
   var token = (new URLSearchParams(window.location.search).get("token") || "").trim();
   var views = document.querySelectorAll("[data-view]");

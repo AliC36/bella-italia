@@ -29,8 +29,8 @@
  * SESSION_MAX_MINUTES – späteste automatische Abmeldung im Browser, auch wenn
  * n8n eine längere Laufzeit zurückgibt.
  */
-window.AURELIA_ADMIN_CONFIG = {
-  AUTH_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/restaurant-admin-login",
-  CAMPAIGN_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/restaurant-admin-campaign",
+window.BELLA_ITALIA_ADMIN_CONFIG = {
+  AUTH_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/bella-italia-admin-login",
+  CAMPAIGN_WEBHOOK_URL: "https://calp.app.n8n.cloud/webhook/bella-italia-admin-campaign",
   SESSION_MAX_MINUTES: 30
 };

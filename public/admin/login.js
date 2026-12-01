@@ -1,6 +1,6 @@
 (function () {
-  var config = window.AURELIA_ADMIN_CONFIG || {};
-  var session = window.AureliaSession;
+  var config = window.BELLA_ITALIA_ADMIN_CONFIG || {};
+  var session = window.BellaItaliaSession;
   var form = document.getElementById("login-form");
   var pin = document.getElementById("pin");
   var button = form.querySelector('button[type="submit"]');

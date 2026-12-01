@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const endpoint = "https://calp.app.n8n.cloud/webhook/2e39e36f-f697-453d-9938-86cd945064cb";
+const endpoint = "https://calp.app.n8n.cloud/webhook/bella-italia-registration";
 
 afterEach(() => vi.unstubAllGlobals());
 

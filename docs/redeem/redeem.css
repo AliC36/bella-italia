@@ -1,12 +1,15 @@
 :root {
-  --bg: #211B16;
-  --card: #2a231d;
-  --line: #40362d;
-  --text: #f5efe3;
-  --muted: #c4bcae;
-  --gold: #D7A552;
-  --green: #5fbf7f;
-  --red: #e2685a;
+  --bg: #EAE5DD;
+  --card: #FFFAF2;
+  --line: #DDD2C1;
+  --text: #173F35;
+  --muted: #5B6B64;
+  --gold: #C9A96E;
+  --gold-deep: #9A7A3F;
+  --brand: #173F35;
+  --cream: #FFFAF2;
+  --green: #2E7D57;
+  --red: #A63A2B;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
@@ -15,13 +18,13 @@ body {
   font-family: "Inter", system-ui, sans-serif; min-height: 100vh; line-height: 1.5;
 }
 .redeem { max-width: 26rem; margin: 0 auto; padding: 2.5rem 1rem 2rem; text-align: center; }
-.redeem-logo { width: 220px; max-width: 70%; height: auto; }
-.redeem-sub { color: var(--gold); font-size: .7rem; letter-spacing: .35em; margin-top: .75rem; }
+.redeem-logo { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 3rem; line-height: 1; color: var(--brand); }
+.redeem-sub { color: var(--gold-deep); font-weight: 600; font-size: .7rem; letter-spacing: .35em; margin-top: .75rem; }
 .redeem-card {
   margin-top: 2rem; background: var(--card); border: 1px solid var(--line);
-  border-radius: 1.5rem; padding: 2rem 1.5rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,.5);
+  border-radius: 1.5rem; padding: 2rem 1.5rem; box-shadow: 0 30px 60px -25px rgba(23,63,53,.35); border-top: 3px solid var(--gold);
 }
-h1 { font-family: "Playfair Display", Georgia, serif; font-size: 1.75rem; font-weight: 600; line-height: 1.25; }
+h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; color: var(--brand); font-weight: 600; line-height: 1.25; }
 .status {
   display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem;
   font-size: .875rem; font-weight: 600; padding: .35rem .9rem; border-radius: 999px;
@@ -31,23 +34,23 @@ h1 { font-family: "Playfair Display", Georgia, serif; font-size: 1.75rem; font-w
 .code-label { margin-top: 1.75rem; color: var(--muted); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }
 .code {
   margin-top: .5rem; padding: .9rem 1rem; border: 1px dashed var(--gold); border-radius: 1rem;
-  color: var(--gold); font-size: 1.5rem; font-weight: 700; letter-spacing: .12em; overflow-wrap: anywhere;
+  color: var(--brand); background: rgba(201,169,110,.1); font-size: 1.5rem; font-weight: 700; letter-spacing: .12em; overflow-wrap: anywhere;
 }
 .redeem-button {
-  width: 100%; margin-top: 1.75rem; background: var(--gold); color: var(--bg);
-  border: 1px solid var(--gold); border-radius: 1rem; padding: 1rem;
+  width: 100%; margin-top: 1.75rem; background: var(--brand); color: var(--cream);
+  border: 1px solid var(--brand); border-radius: 1rem; padding: 1rem;
   font-family: inherit; font-size: 1.125rem; font-weight: 600; cursor: pointer; transition: opacity .2s;
 }
 .redeem-button:hover { opacity: .9; }
 .redeem-button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .redeem-button:disabled { opacity: .55; cursor: wait; }
-.redeem-button-outline { background: transparent; color: var(--gold); }
+.redeem-button-outline { background: transparent; color: var(--brand); }
 .redeem-error { margin-top: .9rem; color: var(--red); font-size: .875rem; }
 .redeem-notice { margin-top: 1.25rem; color: var(--muted); font-size: .875rem; }
 .redeem-text { margin-top: 1rem; color: var(--muted); }
 .when { margin-top: 1.25rem; display: flex; flex-direction: column; gap: .15rem; font-variant-numeric: tabular-nums; }
 .when-date { font-size: 1.5rem; font-weight: 600; }
-.when-time { font-size: 2.25rem; font-weight: 700; color: var(--gold); }
+.when-time { font-size: 2.25rem; font-weight: 700; color: var(--gold-deep); }
 .when-small { margin-top: .5rem; }
 .when-small .when-date { font-size: 1.25rem; }
 .when-small .when-time { font-size: 1.5rem; }
@@ -65,7 +68,7 @@ h1 { font-family: "Playfair Display", Georgia, serif; font-size: 1.75rem; font-w
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 .redeem-foot { margin-top: 1.5rem; color: var(--muted); font-size: .8rem; }
-@media (min-width: 480px) { .redeem-card { padding: 2.5rem 2rem; } h1 { font-size: 2rem; } }
+@media (min-width: 480px) { .redeem-card { padding: 2.5rem 2rem; } h1 { font-size: 2.25rem; } }
 @media (prefers-reduced-motion: reduce) {
   .mark-ok, .mark-ok circle, .mark-ok path { animation: none; stroke-dashoffset: 0; }
   .spinner { animation-duration: 2s; }

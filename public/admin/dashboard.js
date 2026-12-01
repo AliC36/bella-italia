@@ -1,6 +1,6 @@
 (function () {
-  var config = window.AURELIA_ADMIN_CONFIG || {};
-  var session = window.AureliaSession;
+  var config = window.BELLA_ITALIA_ADMIN_CONFIG || {};
+  var session = window.BellaItaliaSession;
   var current = session.get();
   if (!current) { session.go("index.html#abgelaufen"); return; }
   document.body.hidden = false;
